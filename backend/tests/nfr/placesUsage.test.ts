@@ -29,11 +29,11 @@ describe('NFR: bounded Google Places usage', () => {
     };
     const { app, authService } = createTestApp({ placesClient: places, now: () => now });
     const travellers = [await signedInUser(authService, 'First Traveller'), await signedInUser(authService, 'Second Traveller')];
-    const search = async (index: number) =>
+    const search = (index: number) =>
       request(app)
         .get(`/api/activities?city=Vancouver${index % 2 === 0 ? '' : `&interest=${INTEREST_TAGS[index % SEARCHES_PER_FETCH] ?? 'food'}`}`)
         .set(travellers[index % 2]?.authorization ?? {});
-    const generate = async (index: number, lodging?: string) =>
+    const generate = (index: number, lodging?: string) =>
       request(app)
         .post('/api/trips/generate')
         .set(travellers[index % 2]?.authorization ?? {})
@@ -81,7 +81,7 @@ describe('NFR: bounded Google Places usage', () => {
     };
     const { app, authService } = createTestApp({ placesClient: places, now: () => now });
     const { authorization } = await signedInUser(authService, 'Outage Traveller');
-    const search = async () => request(app).get('/api/activities?city=Victoria').set(authorization);
+    const search = () => request(app).get('/api/activities?city=Victoria').set(authorization);
 
     // The city is fetched, then the week runs out while Google is down.
     await search();
